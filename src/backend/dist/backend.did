@@ -1,0 +1,95 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   avatarUrl: opt text;
+   createdAt: int;
+   displayName: text;
+   isPremium: bool;
+   projectCount: nat;
+   userId: text;
+ };
+type Template = 
+ record {
+   category: text;
+   createdAt: int;
+   name: text;
+   presetJson: text;
+   tags: vec text;
+   templateId: text;
+   thumbnailUrl: opt text;
+ };
+type Project = 
+ record {
+   createdAt: int;
+   duration: float64;
+   projectId: text;
+   thumbnailUrl: opt text;
+   timelineJson: text;
+   title: text;
+   updatedAt: int;
+   userId: text;
+ };
+type ExportRecord = 
+ record {
+   createdAt: int;
+   exportId: text;
+   fileUrl: text;
+   fps: nat;
+   projectId: text;
+   resolution: text;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createProfile: (displayName: text) -> (UserProfile);
+  createProject: (title: text) -> (Project);
+  createTemplate: (name: text, category: text, presetJson: text,
+   thumbnailUrl: opt text) -> (Template);
+  deleteProject: (projectId: text) -> (bool);
+  getCallerUserRole: () -> (UserRole) query;
+  getExports: (projectId: text) -> (vec ExportRecord) query;
+  getProfile: (userId: text) -> (opt UserProfile) query;
+  getProject: (projectId: text) -> (opt Project) query;
+  getProjects: () -> (vec Project) query;
+  getTemplate: (templateId: text) -> (opt Template) query;
+  getTemplates: () -> (vec Template) query;
+  isCallerAdmin: () -> (bool) query;
+  requestAIBackgroundRemove: (imageUrl: text) -> (text);
+  requestAIBeautify: (imageUrl: text) -> (text);
+  requestAICaption: (videoUrl: text) -> (text);
+  requestAIThumbnail: (projectId: text) -> (vec text);
+  requestAIVoiceChange: (audioUrl: text, effect: text) -> (text);
+  saveExport: (projectId: text, resolution: text, fps: nat, fileUrl: 
+   text) -> (ExportRecord);
+  updateProfile: (displayName: text, avatarUrl: opt text, isPremium: 
+   bool) -> (UserProfile);
+  updateProject: (projectId: text, title: text, timelineJson: text) ->
+   (opt Project);
+}

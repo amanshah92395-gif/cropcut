@@ -1,0 +1,27 @@
+{
+  "overview": "CropCut is a professional web-based video editing app with a premium dark green and black theme. Phase 2 adds real video import and playback, an audio/music library, voiceover recording, chroma key green screen, picture-in-picture overlays, beat-sync editing, and enhanced AI tool UX with multi-stage progress feedback.",
+  "features": [
+    "Real video import with file picker and drag-drop",
+    "HTML5 video playback synchronized with timeline scrubbing",
+    "Audio/music library with track previews and waveform visualization",
+    "In-app voiceover recording with microphone access",
+    "Chroma key (green screen) with color picker and tolerance control",
+    "Picture-in-picture overlays with drag, resize, and opacity controls",
+    "Beat-sync editing with BPM detection and auto-cut",
+    "Enhanced AI Tools with multi-stage progress and result previews",
+    "Multi-layer timeline with clip management",
+    "Export flow with resolution and FPS options"
+  ],
+  "category": "productivity",
+  "tags": [
+    "video-editing",
+    "mobile-editor",
+    "dark-theme",
+    "timeline",
+    "chroma-key",
+    "beat-sync",
+    "voiceover",
+    "ai-tools"
+  ],
+  "last_updated": "2026-05-03T02:14:43.648Z"
+}
